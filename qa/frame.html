@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=400">
+<title>Phone Frame Export | Arrival</title>
+<meta name="robots" content="noindex">
+<!-- Renders one phone state at 400 by 806 for the deck images: qa/frame.html?s=wake&theme=light -->
+<script>document.documentElement.dataset.theme=new URLSearchParams(location.search).get("theme")||"light"</script>
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/ui.css">
+<style>
+  html, body { background: transparent !important; margin: 0; overflow: hidden; }
+  .phone { width: 400px; height: 806px; border-radius: 52px; box-shadow: none !important; }
+  .phone-screen { border-radius: 42px; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .ph-body { scrollbar-width: none; }
+  .ph-body::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body>
+<div class="phone static" id="f"></div>
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  (function () {
+    var A = window.ARV, k = new URLSearchParams(location.search).get("s") || "wake";
+    var s = A.load();
+    if (k === "home") s.screen = "home";
+    if (k === "money") { s.screen = "money"; s.tasks.identity = "done"; }
+    if (k === "idfail") s.screen = "id-fail";
+    if (k === "chat") { s.screen = "guide"; s.tasks.identity = "done"; s.tasks.money = "done"; s.chat.push({ from: "me", text: "How do I pay for food?" }, { from: "guide", text: A.answer("pay").text }); }
+    if (k === "handoff") {
+      s.screen = "guide"; s.guideMode = "human";
+      s.human = { reason: "identity", via: "face", at: -60, status: "joined" }; s.tasks.identity = "human";
+      s.chat.push({ from: "system", text: "Connecting you with Lena from the Arrival team." }, { from: "system", text: "Lena joined the chat." },
+        { from: "lena", text: "Hi Maya, I'm Lena. I can see your 2021 record and today's two tries, so you don't need to start again. Can we do a short video call?" });
+    }
+    s.animFrom = s.chat.length;
+    document.getElementById("f").innerHTML = A.phoneHTML(s);
+  })();
+</script>
+</body>
+</html>

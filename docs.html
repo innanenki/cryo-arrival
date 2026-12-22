@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs: How Arrival And The Prototype Work | Arrival</title>
+<meta name="description" content="Every screen, flow and escalation rule in the Arrival prototype, the design decisions behind them, metrics, accessibility, sources and every assumption.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("arv-theme")||"dark"}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<a class="skip-link button-sm" href="#main">Skip To Content</a>
+<header id="site-header"></header>
+
+<main id="main" class="container docs">
+  <nav class="toc" aria-label="On this page">
+    <p class="caption-3 eyebrow">On This Page</p>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#use">How To Use It</a></li>
+      <li><a href="#screens">Screen By Screen</a></li>
+      <li><a href="#flows">Flows</a></li>
+      <li><a href="#console">Lena's Console</a></li>
+      <li><a href="#rules">Escalation Rules</a></li>
+      <li><a href="#design">Design Decisions</a></li>
+      <li><a href="#a11y">Accessibility</a></li>
+      <li><a href="#metrics">Metrics</a></li>
+      <li><a href="#business">Business Case</a></li>
+      <li><a href="#alternatives">Alternatives</a></li>
+      <li><a href="#assumptions">Assumptions</a></li>
+      <li><a href="#sources">Sources</a></li>
+      <li><a href="#qa">QA Log</a></li>
+      <li><a href="#help">Help</a></li>
+    </ol>
+  </nav>
+
+  <div class="doc stack-300">
+    <header class="stack-200">
+      <p class="caption-3 eyebrow">Docs</p>
+      <h1 class="heading-2">How Arrival And The Prototype Work</h1>
+      <p class="body-3 muted max-680">The explanation behind every screen in the prototype, the rules that decide when a person takes over, and the assumptions everything rests on. The company, the year 2300 and every number are fictional, set by the case brief.</p>
+    </header>
+
+    <section id="overview" class="stack-200" aria-labelledby="h-overview">
+      <h2 id="h-overview" class="heading-4">Overview</h2>
+      <p class="body-3">Travel to the Future Cryonics is reviving its first subscribers from the 2021 batch. A 12 person pilot showed the support team can't keep up: 41 contacts per person in the first month, and a plan to reach hundreds of revivals a day within two to three months.</p>
+      <p class="body-3">Arrival is a phone companion for a revived person's first week. It has one primary user, Maya Lindqvist (34 when frozen, revived on Day 1), and one secondary user, Lena Okoye, an agent on the Arrival team. The prototype shows both: Maya's phone and the console that receives every handoff, sharing one live state.</p>
+      <div class="callout"><span data-icon="sparkle"></span><p class="body-6"><b>Core insight.</b> Revived people fail at doing (identity, money, getting around, health), not at knowing. So the product is a task checklist that teaches only what each task needs, and the support team becomes the escalation layer instead of the front line.</p></div>
+    </section>
+
+    <section id="use" class="stack-200" aria-labelledby="h-use">
+      <h2 id="h-use" class="heading-4">How To Use The Prototype</h2>
+      <ul class="list body-3">
+        <li><b>Happy Path</b> starts at the wake up screen. Set comfort options, then finish all five tasks. Money unlocks after identity.</li>
+        <li><b>Identity Fails</b> turns on Face Match Fails. Press Start, then Start The Camera twice. The second unclear match opens the handoff screen. Connect Me With Lena sends the case to the console.</li>
+        <li><b>Distress In Guide</b> opens the guide chat. Tap I Want To Go Back, or type anything similar. The guide stops answering and a P1 case appears in the console.</li>
+        <li><b>Face Match Fails</b> works in any scenario. It also makes the recall questions fail, so you can see the two try rule there too.</li>
+        <li>In the console, press <b>Take This Case</b>, use a suggested reply or type your own. Lena's messages appear on Maya's phone. For identity, Start Video Check, then Confirm Identity.</li>
+        <li>If nobody takes a case, Lena joins by herself after about 9 seconds for distress and 14 seconds for other cases, so a phone only demo still shows the full loop. Real targets are 5 minutes and 1 hour.</li>
+        <li>Below 1100 pixels wide, a switch shows one side at a time. A New badge appears on Lena's Console when a case is waiting.</li>
+        <li>You can also type to the guide: try "how do I pay", "what year is it", "is my sister still alive" (family handoff), "my chest hurts" (medical handoff) or "who owns my flat" (legal handoff). Two answers it can't give in a row hand you to a person.</li>
+        <li>Nothing is stored. Reload, or pick a scenario, to start over. Deep links: <code>prototype.html?scenario=id-fail</code> and <code>?scenario=distress</code>.</li>
+      </ul>
+    </section>
+
+    <section id="screens" class="stack-200" aria-labelledby="h-screens">
+      <h2 id="h-screens" class="heading-4">Screen By Screen</h2>
+      <div class="table-wrap"><table>
+        <caption class="visually-hidden">Every phone screen, what it does and why</caption>
+        <thead><tr><th scope="col">Screen</th><th scope="col">What It Does</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>Wake Up</td><td>Date, a calm line, I'm Ready, and Talk To A Person First.</td><td>No decisions in the first minute. A person is reachable before anything else.</td></tr>
+          <tr><td>Comfort Setup</td><td>Read things out loud (on by default), text size Large or Larger, and Talk To A Person.</td><td>2021 habits. Voice is shown visually here: a Voice On pill and a caption line on every screen.</td></tr>
+          <tr><td>Your First Week</td><td>Five tasks, a progress bar, the next task marked, and a dock with Ask The Guide and Call A Person.</td><td>The five biggest blockers in the pilot log (P12). Money is locked until identity because the ID opens the trust account.</td></tr>
+          <tr><td>Confirm Who You Are</td><td>Explains three steps. Start, Answer Questions Instead, or Verify With A Person.</td><td>Three routes so no one is forced into a memory test (WCAG 3.3.8).</td></tr>
+          <tr><td>Face Match</td><td>Camera frame with a scan line, then a match or an unclear result.</td><td>Two unclear results go to a person. No third try: repeated failure is where people give up.</td></tr>
+          <tr><td>Recognition</td><td>Pick the photo you chose in 2021, then the trusted contact you named.</td><td>Personal content she chose herself. Recognition, not recall. Two misses go to a person.</td></tr>
+          <tr><td>Two Questions</td><td>Street and workplace in 2021. Paste and voice allowed, spelling forgiven.</td><td>Kept as an alternative for people who prefer it, as agreed for this case.</td></tr>
+          <tr><td>We Couldn't Confirm It Yet</td><td>Plain reason, no blame, Lena's name and wait time, and what Lena already has.</td><td>The pilot's identity tickets were mostly people repeating their story. Shared context removes that.</td></tr>
+          <tr><td>You're Confirmed</td><td>A Returnee ID card issued by the Returnee Office.</td><td>Identity comes from the government office via API (A10). Arrival doesn't issue it.</td></tr>
+          <tr><td>Get Your Money</td><td>Money Since 2021 card, weekly limit (suggested €300), then the wallet.</td><td>Teach at the moment of need. The limit and the "nobody will ask you to send money" line protect a very new user.</td></tr>
+          <tr><td>Get Around</td><td>Getting Around Since 2021 card, pod or walk, and an escort for the first trip (on by default).</td><td>9 of 12 pilot people needed an escort at least once (A3).</td></tr>
+          <tr><td>Health Check</td><td>Health Since 2021 card, her 2021 medicine mapped to today's name, time slots, Ask A Nurse.</td><td>Medical questions never stay with the guide. Every medicine change is nurse reviewed.</td></tr>
+          <tr><td>Find Your People</td><td>Asks first, then shows two families who opted in, Say Hello, and a letter from her sister.</td><td>The heaviest task. It can wait, and can be done with a person. Nothing is sent without her tap.</td></tr>
+          <tr><td>Guide</td><td>Chat with suggestions and a Get A Person button. Answers routine questions, hands over on distress, family news, medical or legal topics, or two unknowns.</td><td>Takes the routine do and understand questions (85 percent of pilot contacts) and aims to resolve 70 percent without a person. The banner shows who she is talking to at all times.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="flows" class="stack-300" aria-labelledby="h-flows">
+      <h2 id="h-flows" class="heading-4">Flows</h2>
+      <div class="stack-100"><h3 class="heading-6">Happy Path</h3>
+        <ol class="flow body-6"><li>Wake up, I'm Ready.</li><li>Comfort setup: voice and text size.</li><li>Confirm Who You Are: face match, then photo and contact recognition. ID issued.</li><li>Get Your Money: read the card, pick a weekly limit, open the wallet.</li><li>Get Around, Health Check, Find Your People, in any order.</li><li>Checklist shows 5 of 5 done.</li></ol></div>
+      <div class="stack-100"><h3 class="heading-6">Error: Identity Check Fails</h3>
+        <ol class="flow body-6"><li>Face match comes back unclear. One more try is offered, with a person as the other option.</li><li>Second unclear result opens We Couldn't Confirm It Yet.</li><li>Connect Me With Lena creates a P2 case with both scores, the record and the checklist.</li><li>Lena takes the case, runs a video check, confirms identity.</li><li>Maya's checklist updates and money unlocks. The guide comes back.</li></ol></div>
+      <div class="stack-100"><h3 class="heading-6">Edge: Distress In The Guide</h3>
+        <ol class="flow body-6"><li>Maya writes "I want to go back".</li><li>The guide answers once, says a person is coming, and stops. Later messages go to the person, not the model.</li><li>A P1 case appears at the top of the console with a five minute target and a live timer.</li><li>Lena takes it, uses a suggested opening line, can call, book a counsellor today, and mark safe with a check in tomorrow.</li></ol></div>
+      <div class="stack-100"><h3 class="heading-6">Other Handoffs</h3>
+        <ul class="list body-6"><li>Ask A Nurse on Health Check, or a medical word in the guide: P3, passed to the nurse on duty.</li><li>A question about family in the guide: P2, a person takes it; the guide never delivers news about family.</li><li>A legal question in the guide: P3, passed to the Returnee Office legal desk.</li><li>Look With A Person or Read It With A Person on Find Your People: P3, in person visit.</li><li>Call A Person from the dock, or two guide answers it can't give: P2 or P3 by reason.</li></ul></div>
+    </section>
+
+    <section id="console" class="stack-200" aria-labelledby="h-console">
+      <h2 id="h-console" class="heading-4">Lena's Console</h2>
+      <p class="body-3">The console is how 90 agents can cover 27,000 people. Each case arrives with everything Lena needs, so she never starts with "can you tell me what happened".</p>
+      <ul class="list body-3">
+        <li>Queue sorted by priority: P1 distress, P2 task help, P3 questions. Two seeded cases (Tomás, a twice cancelled pod trip; Aiko, a legal question) show the mix.</li>
+        <li>Why It Came To You: the trigger in one sentence, including scores for identity.</li>
+        <li>Already Shared With You: record, identity state, checklist, comfort settings, conversation length.</li>
+        <li>Conversation So Far: the last six messages, live.</li>
+        <li>Suggested Next Step and actions per reason. Distress suggests staying with the person before fixing any task.</li>
+        <li>System Events: the audit trail of what the guide and Lena did.</li>
+      </ul>
+      <p class="body-6 muted">The four stats at the top (people in window, guide resolution, distress p95, agents online) are illustrative for a ramp week.</p>
+    </section>
+
+    <section id="rules" class="stack-200" aria-labelledby="h-rules">
+      <h2 id="h-rules" class="heading-4">Escalation Rules</h2>
+      <div class="table-wrap"><table>
+        <caption class="visually-hidden">When the guide hands over to a person</caption>
+        <thead><tr><th scope="col">Trigger</th><th scope="col">Priority</th><th scope="col">Target</th><th scope="col">Guide Behaviour</th></tr></thead>
+        <tbody>
+          <tr><td>Distress signal: wanting to go back into stasis, hopelessness, fear, self harm</td><td><span class="tag p1">P1</span></td><td>Person within 5 minutes, p95</td><td>Answers once, then stops. Every later message goes to the person.</td></tr>
+          <tr><td>News about family, such as "is my sister still alive"</td><td><span class="tag p2">P2</span></td><td>Within 15 minutes</td><td>Doesn't answer. Says a person will be with her for this.</td></tr>
+          <tr><td>A task fails twice (face, recognition, questions, bookings)</td><td><span class="tag p2">P2</span></td><td>Within 15 minutes</td><td>Stops retrying. Explains, names the person, shares context.</td></tr>
+          <tr><td>Person asks for a person</td><td><span class="tag p2">P2</span></td><td>Within 15 minutes</td><td>Never argues or deflects.</td></tr>
+          <tr><td>Medical or legal topic</td><td><span class="tag p3">P3</span></td><td>Within 1 hour</td><td>Doesn't answer. Passes it on and says so.</td></tr>
+          <tr><td>Two answers in a row it can't give</td><td><span class="tag p3">P3</span></td><td>Within 1 hour</td><td>Doesn't guess.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="body-6 muted">The prototype detects distress with a keyword list. The real guide would use a classifier tuned for recall over precision: a false alarm costs a few minutes of an agent's time, a miss costs far more. Any doubt goes to a person.</p>
+    </section>
+
+    <section id="design" class="stack-200" aria-labelledby="h-design">
+      <h2 id="h-design" class="heading-4">Design Decisions</h2>
+      <ul class="list body-3">
+        <li>Tasks come first, and knowledge sits inside them: each "since 2021" card is three lines inside the task that needs it.</li>
+        <li>The interface follows 2021 habits on purpose: a phone app with big buttons, plain words, 56 pixel targets and voice on by default. It's the lesson from an earlier credit product for low literacy farmers, where adoption came back only when the interface matched what users could already do.</li>
+        <li>Identity asks Maya to recognise, not recall. It uses face match plus personal content she chose herself; recall questions stay as an alternative, and a person is always one tap away.</li>
+        <li>Every handoff has a named person, a time and shared context. Trauma informed design principles for refugee services call for human mediation, predictability and data dignity; this is what they look like on one screen.</li>
+        <li>Help stays in one place: Ask The Guide and Call A Person sit in the same dock on every task screen (WCAG 3.2.6), and the guide has its own Get A Person button.</li>
+        <li>Nothing has a deadline. Find Your People has a Not Today button, and the north star counts day 30, not day 3.</li>
+        <li>Voice is shown visually: a Voice On pill and a caption line stand in for audio in this prototype.</li>
+      </ul>
+    </section>
+
+    <section id="a11y" class="stack-200" aria-labelledby="h-a11y">
+      <h2 id="h-a11y" class="heading-4">Accessibility, WCAG 2.2 AA</h2>
+      <div class="table-wrap"><table>
+        <caption class="visually-hidden">WCAG 2.2 criteria and how the prototype meets them</caption>
+        <thead><tr><th scope="col">Criterion</th><th scope="col">How</th></tr></thead>
+        <tbody>
+          <tr><td>1.4.3 Contrast</td><td>Body text at 4.5 to 1 or better in both themes, checked by the browser QA script including opacity and background blending.</td></tr>
+          <tr><td>2.4.7 and 2.4.11 Focus</td><td>A 3 pixel focus ring in a colour separate from the accent. Toasts sit bottom right and ignore the pointer, so they don't hide focus. The sticky nav leaves scroll padding.</td></tr>
+          <tr><td>2.5.8 Target Size</td><td>All controls at least 44 pixels; phone buttons 56.</td></tr>
+          <tr><td>3.2.6 Consistent Help</td><td>The phone dock and the footer Help link are in the same place on every page and screen.</td></tr>
+          <tr><td>3.3.7 Redundant Entry</td><td>Maya never types anything twice. Lena gets the record, attempts and checklist with the case.</td></tr>
+          <tr><td>3.3.8 Accessible Authentication</td><td>Recognition of personal content, a recall alternative that allows paste and voice, and a person as a third route.</td></tr>
+          <tr><td>4.1.3 Status Messages</td><td>Scan results, handoff banners, the chat and toasts are live regions.</td></tr>
+          <tr><td>2.3.3 Motion</td><td>All motion is decorative and stops with reduced motion turned on.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="metrics" class="stack-200" aria-labelledby="h-metrics">
+      <h2 id="h-metrics" class="heading-4">Metrics</h2>
+      <ul class="list body-3">
+        <li>North star: share of revived people self sufficient by day 30 (five tasks done, no staff escort in the last 7 days). Pilot 17 percent, target 60 percent by month 4.</li>
+        <li>Leading, 30 days: core tasks done within 7 days; guide resolution rate (no human, no repeat on the same issue within 48 hours), target 70 percent; time to first access to money, 9 days to 2; distress to a person, p95 under 5 minutes.</li>
+        <li>Lagging, 90 days: human contacts per person, 61 to 12; requests to return to stasis, 25 percent to under 5; subscriber churn and signups in the month after revival stories publish.</li>
+        <li>Guardrail: zero missed distress handoffs, checked by a weekly audit of sampled guide conversations. One miss pauses the rollout.</li>
+      </ul>
+    </section>
+
+    <section id="business" class="stack-200" aria-labelledby="h-business">
+      <h2 id="h-business" class="heading-4">Business Case</h2>
+      <ul class="list body-3">
+        <li>People only: 300 revivals a day times 61 contacts is 18,300 contacts a day. At 40 per agent that's about 460 agents, roughly €2.3M a month.</li>
+        <li>With Arrival: 12 human contacts a person gives 3,600 a day, about 90 agents (€450k), plus the guide at €20 a person for 9,000 people a month (€180k). About €630k a month, saving about €1.67M. The €350k build pays back inside the first month at scale.</li>
+        <li>Revenue protection: a half point rise in monthly churn after bad revival stories is 100,000 subscribers, €1.5M of monthly revenue for every month it lasts.</li>
+        <li>Pricing: included in every plan. Arrival Plus, a named human guide for 30 days, €900 prepaid before the freeze. No referral fees from partners in the MVP.</li>
+      </ul>
+    </section>
+
+    <section id="alternatives" class="stack-200" aria-labelledby="h-alt">
+      <h2 id="h-alt" class="heading-4">Alternatives</h2>
+      <div class="table-wrap"><table>
+        <caption class="visually-hidden">Alternatives to Arrival</caption>
+        <thead><tr><th scope="col">Alternative</th><th scope="col">Where It Wins</th><th scope="col">Where It Breaks</th><th scope="col">What We Take</th></tr></thead>
+        <tbody>
+          <tr><td>Eon Stasis (fictional rival): one orientation day and a welcome pack</td><td>Cheap and simple</td><td>Nobody after day one</td><td>Publish outcomes: self sufficient by day 30</td></tr>
+          <tr><td>Government Returnee Office</td><td>Only body that can issue identity</td><td>Weeks of queue, no personal context</td><td>Partner by API, don't compete</td></tr>
+          <tr><td>A general 2300 AI assistant</td><td>Knows everything</td><td>Doesn't know the person, can't act on ID or money, no human escalation</td><td>The guide has the record, the task state and a handoff</td></tr>
+          <tr><td>Human caseworkers, as in refugee integration today</td><td>A named person and a checklist work</td><td>About 1 caseworker per 30 people, so about 900 at 300 a day</td><td>Keep the checklist, keep a person for the hard 15 percent</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="assumptions" class="stack-200" aria-labelledby="h-assumptions">
+      <h2 id="h-assumptions" class="heading-4">Assumptions</h2>
+      <p class="body-3">The brief says no outside research is needed and the world is fictional, so every number is invented. A1 to A13 match slide 13 of the deck one for one; P tags the ones made for this prototype. Real world material appears only as analogies, listed under Sources.</p>
+      <div class="table-wrap"><table>
+        <caption class="visually-hidden">Case and prototype assumptions</caption>
+        <thead><tr><th scope="col">Id</th><th scope="col">Assumption</th><th scope="col">Type</th></tr></thead>
+        <tbody>
+          <tr><td>A1</td><td>Pilot: 12 people revived from the 2021 batch over 6 weeks.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>A2</td><td>Pilot log: 492 contacts in 30 days, 41 a person. 62 percent "help me do X", 23 percent "help me understand X", 15 percent distress.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>A3</td><td>9 of 12 needed a staff escort at least once; 3 of 12 asked about going back into stasis within a month; 2 of 12 were self sufficient by day 30.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>A4</td><td>300 revivals a day by month 3; 90 day support window, so about 27,000 people in the window.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>A5</td><td>8 agents today; 40 contacts per agent per day; €5,000 a month fully loaded.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>A6</td><td>61 contacts a person over 90 days without Arrival (41 in month one, 20 after); 12 with it.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>A7</td><td>20 million subscribers at €15 a month, €300M monthly revenue.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>A8</td><td>AI guide about €20 a person over 90 days.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>A9</td><td>MVP team of 7 (PM, designer, 4 engineers, a content and ops lead) for 3 months, about €350k.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>A10</td><td>A government Returnee Office issues identity in 2300 and can be integrated by API.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>A11</td><td>Revived people receive a standard 2300 phone; device cost not included.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>A12</td><td>About 1 in 5 face scans fail to match the 2021 photo.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>A13</td><td>2300 costs are shown in today's euros for readability.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>P1</td><td>Each subscriber chose a photo and named a trusted contact when they signed up, stored with the 2021 record. This is what makes recognition possible.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>P2</td><td>Face match threshold 90 percent; the demo failure shows 62 and 58 percent. With A12, about 1 in 5 people are offered a second try or a person at this step.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>P3</td><td>2021 savings are held in trust and paid into the wallet once identity is confirmed. Maya's balance is €41,200.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>P4</td><td>City pod trips are free for the first 90 days. A coffee costs about €4.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>P5</td><td>Families of 2021 contacts can opt in to be found; both sides consent before anything is shown or sent.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>P6</td><td>A counsellor and a nurse are on site or on call during the 90 day window.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>P7</td><td>Response targets: P1 within 5 minutes, P2 within 15 minutes, P3 within 1 hour. The demo compresses waits to seconds.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>P8</td><td>Console stats (1,240 in window, 71 percent guide resolution, 2:40 distress p95, 14 agents online) describe a ramp week.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>P9</td><td>Every name in the prototype is fictional: Maya Lindqvist, Lena Okoye, Tomás Reyes, Aiko Nakamura, Amir, Jonas, Dr. Haddad, the Okafor family.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>P10</td><td>The guide here is canned answers matched by keywords. The real guide is a language model with the person's record, task state and handoff tools.</td><td><span class="tag inv">Simplified</span></td></tr>
+          <tr><td>P11</td><td>WCAG 2.2 criterion 3.3.8 allows recognition of personal content and needs an alternative to any memory test.</td><td><span class="tag real">Real</span></td></tr>
+          <tr><td>P12</td><td>Top blockers by contact volume: identity, money, getting around, health and medicine, finding family. They set the five tasks.</td><td><span class="tag inv">Invented</span></td></tr>
+          <tr><td>P13</td><td>In the demo, the recall questions accept any answer of two or more characters unless Face Match Fails is on. A real check would compare against the record.</td><td><span class="tag inv">Simplified</span></td></tr>
+          <tr><td>P14</td><td>Revival day is Monday 12 March 2300; Maya was frozen on 3 June 2021, almost 279 years earlier.</td><td><span class="tag inv">Invented</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="body-6 muted">The riskiest assumptions to test first: A2 (is the do versus understand split real; tag the pilot tickets in week one) and P1 (did subscribers really store a photo and a contact; if not, recognition needs another source of personal content).</p>
+    </section>
+
+    <section id="sources" class="stack-200" aria-labelledby="h-sources">
+      <h2 id="h-sources" class="heading-4">Research And Sources</h2>
+      <p class="body-3">Real world analogies only, used to sanity check the design. None of the case numbers come from them.</p>
+      <ul class="list body-3">
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html">W3C, Understanding Accessible Authentication (Minimum)</a>: memory tests need an alternative; recognising personal content is allowed at AA.</li>
+        <li><a href="https://law.stanford.edu/index.php?webauth-document=child-page%2F266901%2Fdoc%2Fslspublic%2FSeizing_the_Moment_Release_091208.pdf">Stanford Law, The First 72 Hours Of Reentry</a> and <a href="https://www.ncsl.org/civil-and-criminal-justice/providing-identification-for-those-released-from-incarceration">NCSL on ID after release</a>: identity documents gate housing, money and health in the first days.</li>
+        <li><a href="https://www.sentencingproject.org/reports/learning-life-all-over-again-reentry-after-long-term-imprisonment/">The Sentencing Project, Learning Life All Over Again</a>: people returning after long absences face the same document and technology gaps.</li>
+        <li><a href="https://link.springer.com/chapter/10.1007/978-3-032-28313-9_8">Design Principles For Trauma Informed Information Systems For Refugees</a> and <a href="https://blog.chayn.co/trauma-informed-design-understanding-trauma-and-healing-f289d281495c">Chayn on trauma informed design</a>: predictability, graduated engagement, human mediation, data dignity.</li>
+        <li><a href="https://www.nasa.gov/ochmo-tb-031-exercise-overview-2/">NASA, post flight reconditioning</a>: astronauts get a structured 45 day programme after long missions; return is treated as a phase, not a moment.</li>
+        <li>Icons: Phosphor Icons (MIT). Font: Figtree (SIL Open Font License), bundled locally.</li>
+      </ul>
+    </section>
+
+    <section id="qa" class="stack-200" aria-labelledby="h-qa">
+      <h2 id="h-qa" class="heading-4">QA Log</h2>
+      <p class="body-3">Each build stage was tested before the next one started: scripted runs of every flow in the browser, keyboard runs, both themes, 1440 and 390 pixels wide, a static check (<code>qa/check.py</code>) and a rendered page check (<code>qa/e2e.js</code>). Bugs by priority: P1 breaks a flow or a page, P2 visible defect or accessibility failure, P3 polish.</p>
+      <div class="table-wrap"><table>
+        <caption class="visually-hidden">Bugs found and fixed</caption>
+        <thead><tr><th scope="col">Stage</th><th scope="col">Bug</th><th scope="col">Priority</th><th scope="col">Fix</th></tr></thead>
+        <tbody id="qa-rows">
+          <tr><td>Prototype</td><td>The New badge on Lena's Console showed while hidden, because a display rule beat the hidden attribute.</td><td><span class="tag p2">P2</span></td><td>A global rule makes hidden always win.</td></tr>
+          <tr><td>Prototype</td><td>Every render replayed the fade on all chat messages, so the chat flickered and looked faded in screenshots.</td><td><span class="tag p2">P2</span></td><td>Only new messages animate; a new case animates once.</td></tr>
+          <tr><td>Prototype</td><td>Toasts sat over the phone at the bottom centre and could cover the focused control.</td><td><span class="tag p2">P2</span></td><td>Moved to the bottom right, ignore the pointer.</td></tr>
+          <tr><td>Walkthrough</td><td>Guide chat messages collapsed to 56 pixels wide, because the walkthrough's travelling icon class collided with the message class.</td><td><span class="tag p1">P1</span></td><td>Message classes renamed with a from prefix.</td></tr>
+          <tr><td>Walkthrough</td><td>The console frame overflowed the right edge and shrank to an unreadable size.</td><td><span class="tag p2">P2</span></td><td>Flex centring and a compact console (queue and case only).</td></tr>
+          <tr><td>Full QA</td><td>A stray closing brace in the shared stylesheet made browsers drop the box sizing rule, so every page scrolled sideways on phones (438 pixels wide at 390).</td><td><span class="tag p1">P1</span></td><td>Brace removed; brace count now checked. All pages and screens rechecked at 1440 and 390.</td></tr>
+          <tr><td>Full QA</td><td>Light mode: step labels and links in the walkthrough fell to 4.33 to 1 while a step was faded.</td><td><span class="tag p2">P2</span></td><td>Darker light accent, 9A3412.</td></tr>
+          <tr><td>Full QA</td><td>Light mode: rose badges (P1 Distress, New) at 4.36 to 1.</td><td><span class="tag p2">P2</span></td><td>Darker light rose, 9F1239.</td></tr>
+          <tr><td>Full QA</td><td>On phones, two stacked toasts covered the scenario controls.</td><td><span class="tag p3">P3</span></td><td>Only the newest toast shows below 768 pixels.</td></tr>
+          <tr><td>Full QA</td><td>Two switch labels were not in title case.</td><td><span class="tag p3">P3</span></td><td>Read Things Out Loud, Someone Comes With Me.</td></tr>
+          <tr><td>Full QA</td><td>The checker read task descriptions inside buttons as titles.</td><td><span class="tag p3">P3</span></td><td>It now checks the first line of each heading or button; descriptions stay in sentence case.</td></tr>
+          <tr><td>Review</td><td>The date read Monday 11 March 2300, which is a Sunday, and "279 years" overstated 278 years and 9 months.</td><td><span class="tag p1">P1</span></td><td>Monday 12 March 2300 and "almost 279 years" everywhere.</td></tr>
+          <tr><td>Review</td><td>The guide answered questions about family itself, against the deck's rule that family news goes to a person.</td><td><span class="tag p1">P1</span></td><td>Family questions now hand over (P2) with their own escalation row.</td></tr>
+          <tr><td>Review</td><td>Assumption numbers in the docs and walkthrough didn't match deck slide 13.</td><td><span class="tag p1">P1</span></td><td>A1 to A13 now match the slide one for one; extra prototype assumptions moved to P12 to P14.</td></tr>
+          <tr><td>Review</td><td>The comfort screen and the guide had no way to reach a person, although the deck promises one on every screen.</td><td><span class="tag p2">P2</span></td><td>Talk To A Person on comfort; Get A Person in the guide header.</td></tr>
+          <tr><td>Review</td><td>The guide row claimed it scales "the routine 85 percent", which reads as a resolution rate and contradicts the 70 percent target.</td><td><span class="tag p3">P3</span></td><td>Reworded: 85 percent of pilot contacts were routine; the guide aims to resolve 70 percent.</td></tr>
+          <tr><td>Review</td><td>Guide keywords matched inside other words: "How do I spend it?" counted as distress ("end it"), "Can I use my card?" got the pod answer ("car"), any "will" went to the legal desk, and "what day is it" got no answer.</td><td><span class="tag p2">P2</span></td><td>Word boundaries on every keyword list; 28 phrase test cases pass.</td></tr>
+          <tr><td>Review</td><td>Lena's console said "Maya pressed Call A Person" when she used Talk To A Person or Get A Person.</td><td><span class="tag p3">P3</span></td><td>Neutral reason text for every person button.</td></tr>
+          <tr><td>Review</td><td>Bold label bullets in the docs read as a generated format.</td><td><span class="tag p3">P3</span></td><td>Rewritten as plain sentences.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="help" class="stack-200" aria-labelledby="h-help">
+      <h2 id="h-help" class="heading-4">Help</h2>
+      <ul class="list body-3">
+        <li>Lost in the prototype? Pick a scenario at the top to reset.</li>
+        <li>The theme switch is the sun or moon in the top bar. Your choice is remembered on this device.</li>
+        <li>Prefer less motion? Turn on reduced motion in your system settings; the walkthrough and animations respect it.</li>
+        <li>Run it locally with <code>python3 -m http.server 4614 --directory travel-to-the-future-showcase</code>.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+    var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var i = secs.indexOf(e.target);
+        links.forEach(function (a, j) { a.classList.toggle("on", j === i); if (j === i) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    secs.forEach(function (s) { io.observe(s); });
+  })();
+</script>
+</body>
+</html>

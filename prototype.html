@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype: Maya's Phone And Lena's Console | Arrival</title>
+<meta name="description" content="Clickable prototype of Arrival: the revived person's week one companion and the agent console that receives every handoff.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("arv-theme")||"dark"}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/ui.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<a class="skip-link button-sm" href="#main">Skip To Content</a>
+<header id="site-header"></header>
+
+<main id="main" class="container proto-page">
+  <div class="proto-head stack-200">
+    <p class="caption-3 eyebrow">Prototype</p>
+    <h1 class="heading-3">Maya's Phone And Lena's Console</h1>
+    <p class="body-3 muted max-680">Both sides share one state. Everything Maya does on her phone shows up in the console, and everything Lena sends shows up on the phone. Pick a scenario, or just start at the wake up screen.</p>
+  </div>
+
+  <section class="proto-controls" aria-label="Scenario controls">
+    <div class="row" role="group" aria-label="Scenarios">
+      <button type="button" class="btn btn-secondary btn-sm" data-scn="happy" aria-pressed="true"><span data-icon="sun-horizon"></span>Happy Path</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-scn="id-fail" aria-pressed="false"><span data-icon="identification-card"></span>Identity Fails</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-scn="distress" aria-pressed="false"><span data-icon="siren"></span>Distress In Guide</button>
+    </div>
+    <label class="ff"><input type="checkbox" id="ff-toggle"><span>Face Match Fails</span></label>
+    <a class="btn btn-ghost btn-sm" href="docs.html#use"><span data-icon="question"></span>How To Use This</a>
+  </section>
+
+  <div class="view-switch row" role="group" aria-label="Show view">
+    <button type="button" class="btn btn-secondary btn-sm" data-view="phone" aria-pressed="true"><span data-icon="user"></span>Maya's Phone</button>
+    <button type="button" class="btn btn-secondary btn-sm" data-view="console" aria-pressed="false"><span data-icon="headset"></span>Lena's Console<span class="badge rose" id="tab-badge" hidden>New</span></button>
+  </div>
+
+  <div class="proto" id="proto" data-show="phone">
+    <section class="proto-col" id="col-phone" aria-labelledby="phone-label">
+      <h2 id="phone-label" class="title-3 col-label"><span data-icon="user"></span>Maya Lindqvist, Day 1</h2>
+      <div class="phone" id="phone"></div>
+      <div class="screen-note card" id="screen-note" aria-live="polite"></div>
+    </section>
+    <section class="proto-col" id="col-console" aria-labelledby="console-label">
+      <h2 id="console-label" class="title-3 col-label"><span data-icon="headset"></span>Lena Okoye, Arrival Team</h2>
+      <div id="console"></div>
+    </section>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/console.js"></script>
+<script src="assets/js/prototype.js"></script>
+</body>
+</html>

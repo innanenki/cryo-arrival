@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-# cryo-arrival
+### cryo-arrival
 A clickable showcase for the Product People PM case. 
 =======
 # Arrival, a Travel to the Future case showcase

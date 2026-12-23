@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prototype: Maya's Phone And Lena's Console | Arrival</title>
-<meta name="description" content="Clickable prototype of Arrival: the revived person's week one companion and the agent console that receives every handoff.">
+<meta name="description" content="Clickable prototype of Arrival: support for revived people built on Maslow's pyramid, and the console a support person uses beside it.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("arv-theme")||"dark"}catch(e){}</script>
@@ -20,16 +20,15 @@
   <div class="proto-head stack-200">
     <p class="caption-3 eyebrow">Prototype</p>
     <h1 class="heading-3">Maya's Phone And Lena's Console</h1>
-    <p class="body-3 muted max-680">Both sides share one state. Everything Maya does on her phone shows up in the console, and everything Lena sends shows up on the phone. Pick a scenario, or just start at the wake up screen.</p>
+    <p class="body-3 muted max-680">Maya woke up today. Her phone helps her feel well, feel safe and find her people. Lena, a support person, sees who needs her most. Both sides are live: try one and watch the other.</p>
   </div>
 
   <section class="proto-controls" aria-label="Scenario controls">
     <div class="row" role="group" aria-label="Scenarios">
       <button type="button" class="btn btn-secondary btn-sm" data-scn="happy" aria-pressed="true"><span data-icon="sun-horizon"></span>Happy Path</button>
-      <button type="button" class="btn btn-secondary btn-sm" data-scn="id-fail" aria-pressed="false"><span data-icon="identification-card"></span>Identity Fails</button>
-      <button type="button" class="btn btn-secondary btn-sm" data-scn="distress" aria-pressed="false"><span data-icon="siren"></span>Distress In Guide</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-scn="id-fail" aria-pressed="false"><span data-icon="user-focus"></span>Error: Face Match Fails</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-scn="low" aria-pressed="false"><span data-icon="heart"></span>Edge: Feeling Low</button>
     </div>
-    <label class="ff"><input type="checkbox" id="ff-toggle"><span>Face Match Fails</span></label>
     <a class="btn btn-ghost btn-sm" href="docs.html#use"><span data-icon="question"></span>How To Use This</a>
   </section>
 
@@ -45,7 +44,7 @@
       <div class="screen-note card" id="screen-note" aria-live="polite"></div>
     </section>
     <section class="proto-col" id="col-console" aria-labelledby="console-label">
-      <h2 id="console-label" class="title-3 col-label"><span data-icon="headset"></span>Lena Okoye, Arrival Team</h2>
+      <h2 id="console-label" class="title-3 col-label"><span data-icon="headset"></span>Lena Okoye, Support Team</h2>
       <div id="console"></div>
     </section>
   </div>

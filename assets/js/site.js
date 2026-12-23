@@ -4,7 +4,6 @@
 
   var PAGES = [
     { href: "index.html", label: "Overview" },
-    { href: "walkthrough.html", label: "Walkthrough" },
     { href: "prototype.html", label: "Prototype" },
     { href: "docs.html", label: "Docs" }
   ];
@@ -82,7 +81,7 @@
       return '<li><a href="' + p.href + '"' + on + ">" + p.label + "</a></li>";
     }).join("");
     host.innerHTML =
-      '<div class="disclaimer" role="note"><strong>Fictional Case Study.</strong> Travel to the Future Cryonics, the year 2300, every person and every number are invented for a product case.</div>' +
+      '<div class="disclaimer" role="note"><strong>Fictional Case Study.</strong> Travel to the Future Cryonics, the year 2300, and every person here are invented for a product case.</div>' +
       '<div class="nav-wrap"><nav class="nav" aria-label="Main">' +
       '<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true" data-brand-icon></span><span>Arrival</span></a>' +
       '<ul class="nav-links">' + links + "</ul>" +
@@ -99,7 +98,7 @@
     host.className = "footer";
     host.innerHTML =
       '<div class="container footer-grid">' +
-      '<p class="caption-2 muted">Arrival, a product case for Travel to the Future Cryonics. Fictional company, fictional year 2300. Built 17 December 2026.</p>' +
+      '<p class="caption-2 muted">Arrival, a product case for Travel to the Future Cryonics. Fictional company, fictional year 2300. Version 2, 23 December 2026.</p>' +
       '<ul class="footer-links caption-1">' +
       '<li><a href="docs.html#assumptions">Assumptions</a></li>' +
       '<li><a href="docs.html#help">Help</a></li>' +

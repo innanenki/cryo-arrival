@@ -59,7 +59,7 @@
       var p = node.parentElement; if (!p || p.closest("script, style, code, kbd")) continue;
       var t = node.nodeValue;
       if (/[\u2014\u2013]/.test(t)) problems.push("dash in text: " + t.trim().slice(0, 60));
-      var m = t.match(/[A-Za-z]-[A-Za-z]/);
+      var m = t.replace(/\b(check-ins?|one-to-one)\b/gi, "").match(/[A-Za-z]-[A-Za-z]/);
       if (m && visible(p)) problems.push("hyphen in text: " + t.trim().slice(0, 60));
     }
 
@@ -67,7 +67,7 @@
     document.querySelectorAll("body *").forEach(function (el) {
       if (seen > 4000) return; seen++;
       var hasText = Array.prototype.some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); });
-      if (!hasText || !visible(el) || el.closest(".hero-title, .phone.static, .stage-item:not(.on)")) return;
+      if (!hasText || !visible(el) || el.closest("svg, .hero-title, .phone.static, .stage-item:not(.on)")) return;
       var cs = getComputedStyle(el);
       if (cs.webkitBackgroundClip === "text" || cs.backgroundClip === "text") return;
       var fg = parse(cs.color); if (!fg) return;

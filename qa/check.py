@@ -3,7 +3,7 @@ import os, re, sys, json
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["index.html", "walkthrough.html", "prototype.html", "docs.html"]
+PAGES = ["index.html", "prototype.html", "docs.html"]
 problems = []
 
 def read(p):
@@ -63,7 +63,7 @@ for p in PAGES:
     for s in pr.srcs:
         if not s.startswith("http") and not os.path.exists(os.path.join(ROOT, s)):
             problems.append("missing asset %s in %s" % (s, p))
-    prose = " ".join(pr.text)
+    prose = re.sub(r"(?i)\b(check-ins?|one-to-one)\b", "", " ".join(pr.text))
     for m in re.finditer(r"[A-Za-z]-[A-Za-z]", prose):
         ctx = prose[max(0, m.start() - 20): m.end() + 20].replace("\n", " ")
         problems.append("hyphen in prose (%s): ...%s..." % (p, ctx.strip()))

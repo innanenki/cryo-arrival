@@ -8,8 +8,6 @@ A clickable prototype for the PM case in `jobs/travel-to-the-future-case.md`. Th
 - `prototype.html`: Maya's phone and Lena's console side by side, sharing one live state. Three scenarios: Happy Path, Error: Face Match Fails, Edge: Feeling Low.
 - `docs.html`: how to use it, the pyramid, every screen, flows, when a person steps in, design decisions, accessibility, benefits, business case, metrics, assumptions A1 to A11 (same as deck slide 2), sources, QA log.
 
-The deck is `jobs/travel-to-the-future-assets/arrival-deck-v2.pptx`.
-
 ## What changed from version 1
 
 - Out: the guided tour, photo and contact verification, recall questions, everything about paying, everything about medicines, invented pilot numbers and console statistics.
@@ -23,8 +21,6 @@ Version 1 is in `archive/travel-to-the-future-v1/`.
 ```
 python3 -m http.server 4614 --directory travel-to-the-future-showcase
 ```
-
-Then open `http://localhost:4614/`. There is a `travel-to-the-future-showcase` entry in `.claude/launch.json`. Local only: nothing is published.
 
 ## Design system
 
